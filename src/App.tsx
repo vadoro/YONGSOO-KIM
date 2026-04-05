@@ -30,8 +30,8 @@ const Section = ({ id, title, children, icon: Icon }: { id: string, title: strin
     className="py-16 md:py-24 border-b border-gray-100 last:border-0"
   >
     <div className="flex items-center gap-4 mb-12">
-      <div className="w-12 h-12 bg-black text-white flex items-center justify-center">
-        <Icon size={24} />
+      <div className="w-14 h-14 liquid-glass flex items-center justify-center rounded-xl animate-liquid">
+        <Icon size={28} className="text-black" />
       </div>
       <h2 className="section-title mb-0 flex-1">{title}</h2>
     </div>
@@ -98,7 +98,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col md:flex-row">
       {/* Mobile Header */}
-      <header className="md:hidden fixed top-0 left-0 right-0 z-50 bg-white border-b border-black p-4 flex justify-between items-center">
+      <header className="md:hidden fixed top-0 left-0 right-0 z-50 liquid-glass border-b border-black/10 p-4 flex justify-between items-center">
         <h1 className="font-display font-black text-xl tracking-tighter">YONGSOO KIM</h1>
         <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2">
           {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -107,8 +107,8 @@ export default function App() {
 
       {/* Sidebar Navigation */}
       <aside className={`
-        fixed md:sticky top-0 h-screen w-full md:w-80 bg-white z-40 border-r border-black p-8 flex flex-col justify-between
-        transition-transform duration-500 ease-in-out
+        fixed md:sticky top-0 h-screen w-full md:w-80 z-40 border-r border-black/5 p-8 flex flex-col justify-between
+        transition-transform duration-500 ease-in-out liquid-glass-dark
         ${isMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
       `}>
         <div>
@@ -156,7 +156,13 @@ export default function App() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 bg-white p-6 md:p-16 lg:p-24 mt-16 md:mt-0">
+      <main className="flex-1 bg-[#fafafa] p-6 md:p-16 lg:p-24 mt-16 md:mt-0 relative overflow-hidden">
+        {/* Animated Background Elements */}
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden -z-10">
+          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-accent/5 blur-[120px] animate-liquid" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-accent/5 blur-[120px] animate-liquid" style={{ animationDelay: '-5s' }} />
+        </div>
+
         {/* Hero Section */}
         <section className="mb-24 flex flex-col lg:flex-row gap-12 items-start">
           <div className="flex-1">
@@ -166,7 +172,7 @@ export default function App() {
               transition={{ duration: 0.8 }}
             >
               <span className="text-accent font-display font-bold tracking-widest uppercase text-sm mb-4 block">Professor & Researcher</span>
-              <h1 className="text-6xl md:text-8xl font-display font-black tracking-tighter mb-6 leading-[0.9]">
+              <h1 className="text-6xl md:text-8xl font-display font-black tracking-tighter mb-6 leading-[0.9] p-4 liquid-glass rounded-3xl animate-liquid w-fit">
                 {CV_DATA.name.ko}<br />
                 <span className="text-stroke">{CV_DATA.name.en}</span>
               </h1>
@@ -188,12 +194,12 @@ export default function App() {
             transition={{ duration: 1, delay: 0.2 }}
             className="w-full lg:w-96 aspect-[3/4] relative group"
           >
-            <div className="absolute inset-0 border-2 border-black translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-500" />
-            <div className="absolute inset-0 bg-black" />
+            <div className="absolute inset-0 border-2 border-accent/30 translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-500 rounded-2xl liquid-glass" />
+            <div className="absolute inset-0 bg-black rounded-2xl overflow-hidden" />
             <img 
               src={photo} 
               alt={CV_DATA.name.ko}
-              className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+              className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
               referrerPolicy="no-referrer"
             />
           </motion.div>
@@ -202,12 +208,12 @@ export default function App() {
         {/* Profile */}
         <Section id="profile" title="Profile" icon={Users}>
           <div className="grid md:grid-cols-2 gap-12">
-            <div className="space-y-6">
+            <div className="space-y-6 p-8 liquid-glass rounded-3xl">
               <p className="text-xl leading-relaxed font-medium">
                 {CV_DATA.profile.ko}
               </p>
             </div>
-            <div className="space-y-6">
+            <div className="space-y-6 p-8 liquid-glass rounded-3xl">
               <p className="text-gray-600 leading-relaxed italic">
                 {CV_DATA.profile.en}
               </p>
@@ -217,14 +223,14 @@ export default function App() {
 
         {/* Education */}
         <Section id="education" title="Education" icon={GraduationCap}>
-          <div className="space-y-8">
+          <div className="grid sm:grid-cols-2 gap-6">
             {CV_DATA.education.map((edu, i) => (
-              <div key={i} className="flex flex-col md:flex-row md:items-center gap-4 md:gap-12 group">
-                <span className="font-display font-bold text-2xl text-gray-300 group-hover:text-accent transition-colors duration-300">
+              <div key={i} className="p-8 liquid-glass rounded-3xl group hover:-translate-y-1 transition-all duration-300">
+                <span className="font-display font-bold text-2xl text-accent/30 group-hover:text-accent transition-colors duration-300 block mb-4">
                   {edu.period}
                 </span>
                 <div>
-                  <h3 className="text-xl font-bold">{edu.institution}</h3>
+                  <h3 className="text-xl font-bold mb-2">{edu.institution}</h3>
                   <p className="text-gray-600">{edu.degree}</p>
                 </div>
               </div>
@@ -234,11 +240,11 @@ export default function App() {
 
         {/* Experience */}
         <Section id="experience" title="Experience" icon={Briefcase}>
-          <div className="grid sm:grid-cols-2 gap-x-12 gap-y-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {CV_DATA.experience.map((exp, i) => (
-              <div key={i} className="border-l-2 border-black pl-6 py-2 hover:border-accent transition-colors duration-300">
-                <span className="text-sm font-bold text-accent block mb-1">{exp.period}</span>
-                <p className="font-medium">{exp.role}</p>
+              <div key={i} className="p-6 liquid-glass rounded-2xl group hover:-translate-y-1 transition-all duration-300">
+                <span className="text-sm font-bold text-accent block mb-2">{exp.period}</span>
+                <p className="font-medium leading-tight">{exp.role}</p>
               </div>
             ))}
           </div>
@@ -246,9 +252,9 @@ export default function App() {
 
         {/* Societies */}
         <Section id="societies" title="Academic Societies" icon={Globe}>
-          <div className="space-y-6">
+          <div className="grid sm:grid-cols-2 gap-4">
             {CV_DATA.societies.map((soc, i) => (
-              <div key={i} className="flex justify-between items-center border-b border-gray-100 pb-4 group">
+              <div key={i} className="flex justify-between items-center p-6 liquid-glass rounded-2xl group hover:border-accent/30 transition-all duration-300">
                 <p className="font-bold group-hover:text-accent transition-colors duration-300">{soc.role}</p>
                 <span className="text-sm font-mono text-gray-400">{soc.period}</span>
               </div>
@@ -258,10 +264,10 @@ export default function App() {
 
         {/* Awards */}
         <Section id="awards" title="Awards" icon={Award}>
-          <div className="space-y-4">
+          <div className="grid sm:grid-cols-2 gap-4">
             {CV_DATA.awards.map((award, i) => (
-              <div key={i} className="flex items-start gap-4 p-4 bg-gray-50 hover:bg-black hover:text-white transition-all duration-300">
-                <Award className="mt-1 flex-shrink-0" size={20} />
+              <div key={i} className="flex items-start gap-4 p-6 liquid-glass rounded-2xl group hover:bg-black hover:text-white transition-all duration-500">
+                <Award className="mt-1 flex-shrink-0 text-accent group-hover:text-white" size={20} />
                 <p className="font-medium">{award}</p>
               </div>
             ))}
@@ -278,20 +284,22 @@ export default function App() {
               </h3>
               <div className="space-y-6">
                 {CV_DATA.research.papers.slice(0, 10).map((paper, i) => (
-                  <div key={i} className="group cursor-default">
+                  <div key={i} className="group p-6 liquid-glass rounded-2xl hover:border-accent/20 transition-all duration-300">
                     <p className="text-gray-800 group-hover:text-black transition-colors">
                       {paper}
                     </p>
                   </div>
                 ))}
                 <details className="group">
-                  <summary className="cursor-pointer text-accent font-bold list-none flex items-center gap-2">
+                  <summary className="cursor-pointer text-accent font-bold list-none flex items-center gap-2 p-4 liquid-glass rounded-xl w-fit">
                     <ChevronRight className="group-open:rotate-90 transition-transform" size={20} />
                     View All Papers
                   </summary>
-                  <div className="mt-6 space-y-6 pl-4 border-l border-gray-200">
+                  <div className="mt-6 space-y-4 pl-4 border-l-2 border-accent/20">
                     {CV_DATA.research.papers.slice(10).map((paper, i) => (
-                      <p key={i} className="text-gray-600 text-sm">{paper}</p>
+                      <div key={i} className="p-4 liquid-glass rounded-xl text-sm text-gray-600">
+                        {paper}
+                      </div>
                     ))}
                   </div>
                 </details>
@@ -306,7 +314,7 @@ export default function App() {
                 </h3>
                 <div className="space-y-4">
                   {CV_DATA.research.books.map((book, i) => (
-                    <div key={i} className="p-4 border border-black hover:bg-accent hover:border-accent hover:text-white transition-all duration-300">
+                    <div key={i} className="p-6 liquid-glass rounded-2xl hover:border-accent/30 transition-all duration-300">
                       {book}
                     </div>
                   ))}
@@ -319,7 +327,7 @@ export default function App() {
                 </h3>
                 <div className="space-y-4">
                   {CV_DATA.research.translations.map((trans, i) => (
-                    <div key={i} className="p-4 border border-black hover:bg-black hover:text-white transition-all duration-300">
+                    <div key={i} className="p-6 liquid-glass rounded-2xl hover:border-accent/30 transition-all duration-300">
                       {trans}
                     </div>
                   ))}
@@ -336,20 +344,20 @@ export default function App() {
               <h3 className="font-display text-xl font-bold mb-6 uppercase tracking-widest text-gray-400">Invited Lectures</h3>
               <div className="space-y-4">
                 {CV_DATA.lectures.slice(0, 5).map((lec, i) => (
-                  <div key={i} className="flex gap-4 items-start group">
-                    <div className="w-1.5 h-1.5 bg-accent mt-2.5 flex-shrink-0" />
+                  <div key={i} className="flex gap-4 items-start group p-4 liquid-glass rounded-xl hover:border-accent/20 transition-all duration-300">
+                    <div className="w-1.5 h-1.5 bg-accent mt-2.5 flex-shrink-0 rounded-full" />
                     <p className="group-hover:translate-x-2 transition-transform duration-300">{lec}</p>
                   </div>
                 ))}
                 <details className="group">
-                  <summary className="cursor-pointer text-accent font-bold list-none flex items-center gap-2 mt-4">
+                  <summary className="cursor-pointer text-accent font-bold list-none flex items-center gap-2 mt-4 p-4 liquid-glass rounded-xl w-fit">
                     <ChevronRight className="group-open:rotate-90 transition-transform" size={20} />
                     More Lectures
                   </summary>
-                  <div className="mt-4 space-y-4 pl-4">
+                  <div className="mt-4 space-y-4 pl-4 border-l-2 border-accent/20">
                     {CV_DATA.lectures.slice(5).map((lec, i) => (
-                      <div key={i} className="flex gap-4 items-start">
-                        <div className="w-1.5 h-1.5 bg-gray-300 mt-2.5 flex-shrink-0" />
+                      <div key={i} className="flex gap-4 items-start p-4 liquid-glass rounded-xl">
+                        <div className="w-1.5 h-1.5 bg-gray-300 mt-2.5 flex-shrink-0 rounded-full" />
                         <p className="text-gray-600 text-sm">{lec}</p>
                       </div>
                     ))}
@@ -362,7 +370,7 @@ export default function App() {
               <h3 className="font-display text-xl font-bold mb-6 uppercase tracking-widest text-gray-400">Conferences</h3>
               <div className="grid gap-4">
                 {CV_DATA.conferences.map((conf, i) => (
-                  <div key={i} className="p-6 bg-gray-50 border-r-4 border-transparent hover:border-accent transition-all duration-300">
+                  <div key={i} className="p-6 liquid-glass rounded-2xl border-r-4 border-transparent hover:border-accent transition-all duration-300">
                     <p className="font-medium">{conf}</p>
                   </div>
                 ))}
